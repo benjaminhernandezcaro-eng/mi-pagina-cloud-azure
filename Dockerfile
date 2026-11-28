@@ -1,11 +1,10 @@
-# Imagen ligera para servir la tienda web en contenedor (Guia 3)
+# Imagen ligera para servir KRONOS PC en contenedor (Guia 3)
 FROM nginx:1.27-alpine
 
-# Copiar archivos estaticos de la tienda al servidor web
-COPY index.html /usr/share/nginx/html/index.html
-COPY styles.css /usr/share/nginx/html/styles.css
-COPY app.js /usr/share/nginx/html/app.js
+COPY index.html login.html checkout.html admin.html /usr/share/nginx/html/
+COPY styles.css store-core.js app.js /usr/share/nginx/html/
 COPY data /usr/share/nginx/html/data
+COPY assets /usr/share/nginx/html/assets
 
 EXPOSE 80
 CMD ["nginx", "-g", "daemon off;"]
