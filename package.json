@@ -1,0 +1,10 @@
+{
+  "name": "mi-pagina-cloud-azure",
+  "version": "1.0.0",
+  "description": "Portafolio web personal para despliegue en Azure Static Web Apps y GitHub Actions",
+  "scripts": {
+    "test": "node --test tests/site.test.js"
+  },
+  "author": "Benjamin Elias Hernandez Caro",
+  "license": "MIT"
+}

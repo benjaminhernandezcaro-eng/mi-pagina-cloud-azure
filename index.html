@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Benjamin Hernandez | Portafolio y Proyectos Cloud</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <span class="badge">Ingeniería de Sistemas e Informática · UTP Ica</span>
+      <h1>Benjamin Elias Hernandez Caro</h1>
+      <p class="subtitle">
+        Proyecto web propio desplegado con Git, Visual Studio Code, GitHub Actions y la nube.
+      </p>
+      <div class="actions">
+        <a class="btn primary" href="#proyectos">Ver proyectos</a>
+        <a class="btn secondary" href="https://github.com/benjaminhernandezcaro-eng" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="cards-grid" aria-label="Resumen de competencias">
+      <article class="card">
+        <h2>Control de Versiones</h2>
+        <p>Gestión de ramas, commits descriptivos y sincronización con Git y Visual Studio Code.</p>
+      </article>
+      <article class="card">
+        <h2>Automatización CI/CD</h2>
+        <p>Pruebas automáticas en cada push mediante workflows YAML en GitHub Actions.</p>
+      </article>
+      <article class="card">
+        <h2>Despliegue en la Nube</h2>
+        <p>Publicación web estática preparada para Azure Static Web Apps (Free) y GitHub Pages.</p>
+      </article>
+    </section>
+
+    <section id="proyectos" class="section-box">
+      <div class="section-header">
+        <h2>Proyectos Académicos</h2>
+        <div class="filter-bar" role="group" aria-label="Filtrar proyectos">
+          <button class="filter-btn active" data-filter="todos">Todos</button>
+          <button class="filter-btn" data-filter="cloud">Cloud &amp; CI/CD</button>
+          <button class="filter-btn" data-filter="git">Git &amp; Datos</button>
+        </div>
+      </div>
+
+      <div id="project-list" class="project-list">
+        <article class="project-item" data-category="cloud">
+          <h3>Portal Web en la Nube</h3>
+          <p>Sitio web estático validado con pruebas automáticas en Node.js y desplegado mediante GitHub Actions.</p>
+          <span class="tag">HTML / CSS / JS · Actions</span>
+        </article>
+        <article class="project-item" data-category="git">
+          <h3>Andina Market 360</h3>
+          <p>Consolidación de ventas multisede ficticias en Python con pruebas unitarias y tablero web.</p>
+          <span class="tag">Git · Python · JSON</span>
+        </article>
+        <article class="project-item" data-category="cloud">
+          <h3>Workflow de Diagnóstico</h3>
+          <p>Pipeline manual (<code>workflow_dispatch</code>) que verifica entorno, rutas y archivos obligatorios.</p>
+          <span class="tag">YAML · Ubuntu Runner</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-box">
+      <h2>Verificación de Estado en Vivo</h2>
+      <p>Haz clic para comprobar la fecha y el estado del entorno cliente en el navegador:</p>
+      <button id="check-btn" class="btn primary" type="button">Probar estado del sitio</button>
+      <p id="status-msg" class="status-msg" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Desarrollado por Benjamin Hernandez · Curso Herramientas de Desarrollo (2026)</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
