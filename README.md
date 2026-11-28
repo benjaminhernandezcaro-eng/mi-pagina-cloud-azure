@@ -1,19 +1,19 @@
-# AndesTech Store — Tienda Web Interactiva (Celulares y Hardware PC)
+# KRONOS PC — Tienda Web de Hardware y Accesorios de Computo
 
-Tienda web moderna con catalogo tecnologico, animaciones, carrito lateral desplegable, cupon de descuento (`UTP10`), inicio de sesion (Cliente / Admin) y panel de administracion en vivo.
+Tienda web especializada en tarjetas graficas RTX/Radeon, procesadores Ryzen, memoria RAM, almacenamiento SSD, cases, fuentes y accesorios gamer.
 
-## Funcionalidades principales
-- **Catalogo dinamico:** celulares, tarjetas graficas y componentes PC con filtros, busqueda y ordenamiento por precio.
-- **Carrito lateral (Drawer):** control de cantidades (`-` / `+`), calculo automatico de subtotal, IGV (`18%`), cupon `UTP10` (`10%`) y confirmacion de pedido.
-- **Inicio de sesion y registro demo:**
-  - Cliente demo: `cliente@andestech.demo` / `cliente123`
-  - Administrador demo: `admin@andestech.demo` / `admin123`
-- **Panel Admin:** KPIs en tiempo real, agregar/eliminar productos, sumar stock y gestionar pedidos recibidos.
+## Vistas implementadas
+- **`index.html` (Vista Cliente):** catalogo con imagenes reales, barra de categorias, buscador, ordenamiento por precio y carrito lateral rapido.
+- **`login.html` (Acceso):** inicio de sesion y creacion de cuenta con seleccion de rol (Cliente o Administrador).
+  - Cliente demo: `cliente@kronospc.demo` / `cliente123`
+  - Admin demo: `admin@kronospc.demo` / `admin123`
+- **`checkout.html` (Finalizar Compra):** revision completa de productos del carrito, cupon `UTP10` (`10%`), resumen de IGV y formulario de envio/pago simulado.
+- **`admin.html` (Panel Administrador):** KPIs de inventario y ventas, formulario para agregar productos con imagen, ajuste rapido de stock y gestion de pedidos.
 
-## Aplicacion de las 3 guias del curso
-1. **Guia 2 (Git y GitHub):** ramas `feature/*`, commits descriptivos, `CHANGELOG.md`, `SECURITY.md`, plantilla de PR y datos ficticios en `data/productos.json`.
-2. **Guia 1 (GitHub Actions):** `.github/workflows/ci.yml` (7 pruebas unitarias automaticas en cada `push`), `diagnostico.yml` (`workflow_dispatch`) y `pages.yml`.
-3. **Guia 3 (Docker y Nube Azure):** `Dockerfile` con `nginx:1.27-alpine` y `.github/workflows/azure-deploy.yml` listo para Azure Static Web Apps.
+## Integracion con las 3 guias del curso
+1. **Guia 2 (Git y GitHub):** ramas `feature/*`, commits claros, `CHANGELOG.md`, `SECURITY.md` y plantilla de PR.
+2. **Guia 1 (GitHub Actions):** `.github/workflows/ci.yml` (7 pruebas unitarias en `push`/`pull_request`) y `diagnostico.yml` (`workflow_dispatch`).
+3. **Guia 3 (Docker y Nube Azure):** `Dockerfile` con `nginx:1.27-alpine` y `.github/workflows/azure-deploy.yml` para Azure Static Web Apps.
 
 ## Prueba local
 ```bash

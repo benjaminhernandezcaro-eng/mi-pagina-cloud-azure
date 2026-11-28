@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finalizar Compra | KRONOS PC</title>
+  <link rel="stylesheet" href="styles.css?v=3">
+</head>
+<body>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+            <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+            <polyline points="12 8 12 16"></polyline>
+            <polyline points="8 12 16 12"></polyline>
+          </svg>
+        </span>
+        <div>
+          <div class="brand-title">KRONOS PC</div>
+          <div class="brand-sub">Hardware &amp; Accesorios de Computo</div>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a class="nav-btn" href="index.html">&larr; Seguir comprando</a>
+        <a id="nav-admin-link" class="nav-btn admin-btn hidden" href="admin.html">Panel Admin</a>
+        <a id="nav-auth-link" class="nav-btn" href="login.html">Iniciar sesion</a>
+        <button id="nav-logout-btn" class="nav-btn hidden" type="button">Salir</button>
+        <a class="nav-btn cart-nav active" href="checkout.html">Carrito <span id="nav-cart-count" class="cart-badge">0</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-section">
+    <div class="section-top">
+      <h2>Finalizar Compra</h2>
+      <span id="checkout-user-badge" class="brand-meta"></span>
+    </div>
+
+    <div class="checkout-grid">
+      <!-- Primero los productos del carrito -->
+      <section class="page-card">
+        <h3 style="margin-bottom:14px;">1. Productos en tu carrito</h3>
+        <div id="checkout-items"></div>
+        <div style="display:flex; gap:8px; margin-top:12px;">
+          <input id="coupon-input" type="text" placeholder="Cupon promocional (prueba: UTP10)" style="flex:1;">
+          <button id="apply-coupon-btn" class="btn outline" type="button">Aplicar</button>
+        </div>
+      </section>
+
+      <!-- Luego datos de entrega y confirmacion -->
+      <section class="page-card">
+        <h3 style="margin-bottom:12px;">2. Resumen y envio</h3>
+        <div class="summary-line"><span>Subtotal:</span><span id="sub-val">S/ 0.00</span></div>
+        <div class="summary-line"><span>IGV (18% incluido):</span><span id="igv-val">S/ 0.00</span></div>
+        <div id="disc-line" class="summary-line hidden" style="color:#10b981;"><span>Descuento (10%):</span><span id="disc-val">- S/ 0.00</span></div>
+        <div class="summary-line total"><span>Total a pagar:</span><span id="tot-val">S/ 0.00</span></div>
+
+        <form id="checkout-form" class="stack-form" style="margin-top:16px;">
+          <label>Nombre completo para boleta
+            <input id="ship-name" type="text" required placeholder="Ej. Benjamin Hernandez">
+          </label>
+          <label>Ciudad de envio
+            <select id="ship-city">
+              <option value="Lima">Lima Metropolitana</option>
+              <option value="Ica">Ica</option>
+              <option value="Arequipa">Arequipa</option>
+              <option value="Otra">Otra ciudad del Peru</option>
+            </select>
+          </label>
+          <label>Direccion de entrega
+            <input id="ship-addr" type="text" required placeholder="Av. Principal 123">
+          </label>
+          <label>Metodo de pago (simulacion)
+            <select id="ship-pay">
+              <option value="Tarjeta Debito/Credito">Tarjeta Visa / Mastercard (Demo)</option>
+              <option value="Yape / Plin">Yape / Plin QR (Demo)</option>
+              <option value="Transferencia">Transferencia Bancaria</option>
+            </select>
+          </label>
+          <button id="confirm-order-btn" class="btn success full" type="submit">Confirmar pedido</button>
+        </form>
+
+        <div id="order-receipt" class="page-card hidden" style="margin-top:14px; border-color:#10b981; background:#0f241d;">
+          <strong style="color:#10b981;">Pedido confirmado</strong>
+          <p id="receipt-text" style="font-size:0.86rem; margin-top:4px;"></p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p><strong>KRONOS PC</strong> — Componentes seleccionados para gaming, diseno e ingenieria. Garantia y envios a todo el Peru.</p>
+  </footer>
+
+  <script src="store-core.js?v=3"></script>
+  <script>
+    let cupon = "";
+    const user = getStore(KEYS.user, null);
+    if (user) {
+      document.getElementById("ship-name").value = user.nombre;
+      document.getElementById("checkout-user-badge").textContent = `Comprando como: ${user.nombre}`;
+    } else {
+      document.getElementById("checkout-user-badge").innerHTML = 'Comprando como invitado · <a href="login.html" style="color:#3b82f6;">Inicia sesion aqui</a>';
+    }
+
+    function renderCheckout() {
+      renderNavbarState();
+      const cart = getStore(KEYS.cart, []);
+      const itemsEl = document.getElementById("checkout-items");
+      const btnConfirm = document.getElementById("confirm-order-btn");
+
+      if (cart.length === 0) {
+        itemsEl.innerHTML = '<p class="brand-meta">No tienes productos en tu carrito. <a href="index.html" style="color:#3b82f6;">Volver al catalogo</a></p>';
+        btnConfirm.disabled = true;
+      } else {
+        btnConfirm.disabled = false;
+        itemsEl.innerHTML = cart.map((c) => `
+          <div class="checkout-row">
+            <img src="${c.imagen || 'assets/img/case-pc.jpg'}" alt="${c.nombre}">
+            <div style="flex:1;">
+              <strong>${c.nombre}</strong>
+              <div class="brand-meta">Precio unitario: S/ ${Number(c.precio).toFixed(2)}</div>
+            </div>
+            <div class="qty-controls">
+              <button class="qty-btn dec-btn" data-id="${c.id}" type="button">-</button>
+              <span>${c.cantidad}</span>
+              <button class="qty-btn inc-btn" data-id="${c.id}" type="button">+</button>
+            </div>
+            <strong style="min-width:85px; text-align:right; color:#10b981;">S/ ${(c.precio * c.cantidad).toFixed(2)}</strong>
+          </div>
+        `).join("");
+
+        itemsEl.querySelectorAll(".dec-btn").forEach((b) => {
+          b.onclick = () => {
+            let list = getStore(KEYS.cart, []);
+            const it = list.find((x) => x.id === b.dataset.id);
+            if (it) it.cantidad -= 1;
+            list = list.filter((x) => x.cantidad > 0);
+            setStore(KEYS.cart, list);
+            renderCheckout();
+          };
+        });
+        itemsEl.querySelectorAll(".inc-btn").forEach((b) => {
+          b.onclick = () => {
+            const list = getStore(KEYS.cart, []);
+            const it = list.find((x) => x.id === b.dataset.id);
+            if (it) it.cantidad += 1;
+            setStore(KEYS.cart, list);
+            renderCheckout();
+          };
+        });
+      }
+
+      const { subtotal, igv, descuento, total } = calcularTotalesCarrito(cart, cupon);
+      document.getElementById("sub-val").textContent = `S/ ${subtotal.toFixed(2)}`;
+      document.getElementById("igv-val").textContent = `S/ ${igv.toFixed(2)}`;
+      document.getElementById("tot-val").textContent = `S/ ${total.toFixed(2)}`;
+      if (descuento > 0) {
+        document.getElementById("disc-line").classList.remove("hidden");
+        document.getElementById("disc-val").textContent = `- S/ ${descuento.toFixed(2)}`;
+      } else {
+        document.getElementById("disc-line").classList.add("hidden");
+      }
+    }
+
+    document.getElementById("apply-coupon-btn").onclick = () => {
+      cupon = document.getElementById("coupon-input").value;
+      renderCheckout();
+      showToast(cupon.trim().toUpperCase() === "UTP10" ? "Cupon UTP10 aplicado (10%)" : "Cupon no valido");
+    };
+
+    document.getElementById("checkout-form").onsubmit = (e) => {
+      e.preventDefault();
+      const cart = getStore(KEYS.cart, []);
+      if (cart.length === 0) return;
+      const { total } = calcularTotalesCarrito(cart, cupon);
+      const codigo = "KRN-" + Math.floor(1000 + Math.random() * 9000);
+      const itemsCount = cart.reduce((a, c) => a + c.cantidad, 0);
+
+      // Descontar stock en catalogo guardado
+      const prods = getStore(KEYS.prods, [...PRODUCTOS_BASE]);
+      cart.forEach((c) => {
+        const pr = prods.find((x) => x.id === c.id);
+        if (pr) pr.stock = Math.max(0, pr.stock - c.cantidad);
+      });
+      setStore(KEYS.prods, prods);
+
+      const orders = getStore(KEYS.orders, []);
+      orders.unshift({
+        codigo,
+        cliente: document.getElementById("ship-name").value.trim(),
+        ciudad: document.getElementById("ship-city").value,
+        items: itemsCount,
+        total,
+        estado: "Pendiente"
+      });
+      setStore(KEYS.orders, orders);
+      setStore(KEYS.cart, []);
+      cupon = "";
+      renderCheckout();
+      document.getElementById("order-receipt").classList.remove("hidden");
+      document.getElementById("receipt-text").textContent = `Orden ${codigo} registrada por S/ ${total.toFixed(2)} hacia ${document.getElementById("ship-city").value}.`;
+      showToast(`Pedido ${codigo} confirmado`);
+    };
+
+    renderCheckout();
+  </script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar Sesion | KRONOS PC</title>
+  <link rel="stylesheet" href="styles.css?v=3">
+</head>
+<body>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+            <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+            <polyline points="12 8 12 16"></polyline>
+            <polyline points="8 12 16 12"></polyline>
+          </svg>
+        </span>
+        <div>
+          <div class="brand-title">KRONOS PC</div>
+          <div class="brand-sub">Hardware &amp; Accesorios de Computo</div>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a class="nav-btn" href="index.html">Catalogo</a>
+        <a class="nav-btn active" href="login.html">Iniciar sesion</a>
+        <a class="nav-btn cart-nav" href="checkout.html">Carrito <span id="nav-cart-count" class="cart-badge">0</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-section">
+    <div class="page-card auth-wrap">
+      <h2>Acceso a tu cuenta</h2>
+      <p class="brand-meta" style="margin-top:4px;">Inicia sesion o crea una cuenta nueva como Cliente o Administrador.</p>
+
+      <div class="auth-tabs">
+        <button id="tab-login" class="auth-tab active" type="button">Iniciar sesion</button>
+        <button id="tab-register" class="auth-tab" type="button">Crear cuenta</button>
+      </div>
+
+      <form id="login-form" class="stack-form">
+        <label>Correo electronico
+          <input id="login-email" type="email" required placeholder="ejemplo@kronospc.demo">
+        </label>
+        <label>Contrasena
+          <input id="login-pass" type="password" required placeholder="••••••••">
+        </label>
+        <button class="btn primary full" type="submit">Entrar</button>
+
+        <div class="demo-box">
+          <strong>Cuentas demo disponibles:</strong>
+          <div style="margin-top:4px;">Cliente: <code>cliente@kronospc.demo</code> / <code>cliente123</code></div>
+          <div>Admin: <code>admin@kronospc.demo</code> / <code>admin123</code></div>
+          <div class="demo-grid">
+            <button id="fill-client" class="btn outline" type="button">Usar Cliente</button>
+            <button id="fill-admin" class="btn outline" type="button">Usar Admin</button>
+          </div>
+        </div>
+      </form>
+
+      <form id="register-form" class="stack-form hidden">
+        <label>Nombre completo
+          <input id="reg-name" type="text" required placeholder="Ej. Benjamin Hernandez">
+        </label>
+        <label>Correo electronico
+          <input id="reg-email" type="email" required placeholder="tu.correo@ejemplo.com">
+        </label>
+        <label>Contrasena
+          <input id="reg-pass" type="password" minlength="4" required placeholder="Minimo 4 caracteres">
+        </label>
+        <label>Tipo de cuenta
+          <select id="reg-role">
+            <option value="cliente">Cliente (comprar en tienda)</option>
+            <option value="admin">Administrador (gestionar productos y pedidos)</option>
+          </select>
+        </label>
+        <button class="btn success full" type="submit">Crear cuenta y continuar</button>
+      </form>
+
+      <p id="auth-msg" style="margin-top:10px; font-size:0.84rem; color:#f87171;"></p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p><strong>KRONOS PC</strong> — Acceso seguro para clientes y administradores.</p>
+  </footer>
+
+  <script src="store-core.js?v=3"></script>
+  <script>
+    renderNavbarState();
+    const tabLogin = document.getElementById("tab-login");
+    const tabReg = document.getElementById("tab-register");
+    const loginForm = document.getElementById("login-form");
+    const regForm = document.getElementById("register-form");
+    const authMsg = document.getElementById("auth-msg");
+
+    tabLogin.onclick = () => {
+      tabLogin.classList.add("active"); tabReg.classList.remove("active");
+      loginForm.classList.remove("hidden"); regForm.classList.add("hidden"); authMsg.textContent = "";
+    };
+    tabReg.onclick = () => {
+      tabReg.classList.add("active"); tabLogin.classList.remove("active");
+      regForm.classList.remove("hidden"); loginForm.classList.add("hidden"); authMsg.textContent = "";
+    };
+
+    document.getElementById("fill-client").onclick = () => {
+      document.getElementById("login-email").value = "cliente@kronospc.demo";
+      document.getElementById("login-pass").value = "cliente123";
+    };
+    document.getElementById("fill-admin").onclick = () => {
+      document.getElementById("login-email").value = "admin@kronospc.demo";
+      document.getElementById("login-pass").value = "admin123";
+    };
+
+    loginForm.onsubmit = (e) => {
+      e.preventDefault();
+      const extra = getStore(KEYS.usersExtra, []);
+      const u = autenticarUsuarioDemo(
+        document.getElementById("login-email").value,
+        document.getElementById("login-pass").value,
+        extra
+      );
+      if (!u) { authMsg.textContent = "Correo o contrasena incorrectos."; return; }
+      setStore(KEYS.user, u);
+      window.location.href = u.rol === "admin" ? "admin.html" : "index.html";
+    };
+
+    regForm.onsubmit = (e) => {
+      e.preventDefault();
+      const nombre = document.getElementById("reg-name").value.trim();
+      const email = document.getElementById("reg-email").value.trim();
+      const pass = document.getElementById("reg-pass").value;
+      const rol = document.getElementById("reg-role").value;
+      const extra = getStore(KEYS.usersExtra, []);
+      extra.push({ nombre, email, pass, rol });
+      setStore(KEYS.usersExtra, extra);
+      setStore(KEYS.user, { nombre, email, rol });
+      window.location.href = rol === "admin" ? "admin.html" : "index.html";
+    };
+  </script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 {
-  "name": "andestech-store",
-  "version": "1.1.0",
-  "description": "AndesTech Store - Tienda web de celulares, tarjetas graficas y componentes PC",
+  "name": "kronos-pc-store",
+  "version": "2.0.0",
+  "description": "KRONOS PC - Tienda web de hardware PC, graficas, procesadores y accesorios",
   "scripts": {
     "test": "node --test tests/site.test.js"
   },

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Administrador | KRONOS PC</title>
+  <link rel="stylesheet" href="styles.css?v=3">
+</head>
+<body>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+            <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+            <polyline points="12 8 12 16"></polyline>
+            <polyline points="8 12 16 12"></polyline>
+          </svg>
+        </span>
+        <div>
+          <div class="brand-title">KRONOS PC · ADMIN</div>
+          <div class="brand-sub">Gestion de Inventario y Pedidos</div>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a class="nav-btn" href="index.html">Ver tienda cliente</a>
+        <a class="nav-btn active admin-btn" href="admin.html">Panel Admin</a>
+        <button id="nav-logout-btn" class="nav-btn" type="button">Cerrar sesion</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-section">
+    <div id="admin-guard" class="page-card hidden" style="max-width:520px; margin:30px auto; text-align:center;">
+      <h2>Acceso restringido a Administrador</h2>
+      <p class="brand-meta" style="margin:8px 0 16px;">Inicia sesion con una cuenta de rol Administrador en la pantalla de acceso.</p>
+      <a class="btn primary" href="login.html">Ir a Iniciar Sesion</a>
+    </div>
+
+    <div id="admin-panel" class="hidden">
+      <div class="section-top">
+        <h2>Panel de Control — Administrador</h2>
+        <button id="reset-btn" class="btn outline" type="button">Restaurar catalogo base</button>
+      </div>
+
+      <div class="admin-kpis">
+        <div class="kpi-card"><span>Productos activos</span><strong id="kpi-prods">0</strong></div>
+        <div class="kpi-card"><span>Unidades en stock</span><strong id="kpi-stock">0</strong></div>
+        <div class="kpi-card"><span>Pedidos recibidos</span><strong id="kpi-orders">0</strong></div>
+        <div class="kpi-card"><span>Ventas registradas</span><strong id="kpi-sales">S/ 0.00</strong></div>
+      </div>
+
+      <div class="admin-grid">
+        <form id="add-prod-form" class="page-card stack-form">
+          <h3>Agregar producto al catalogo</h3>
+          <label>Nombre
+            <input id="p-name" type="text" required placeholder="Ej. GeForce RTX 4070 Super">
+          </label>
+          <label>Categoria
+            <select id="p-cat">
+              <option value="Tarjetas Graficas">Tarjetas Graficas</option>
+              <option value="Procesadores">Procesadores</option>
+              <option value="Memoria RAM">Memoria RAM</option>
+              <option value="Almacenamiento SSD">Almacenamiento SSD</option>
+              <option value="Case y Fuentes">Case y Fuentes</option>
+              <option value="Accesorios">Accesorios</option>
+            </select>
+          </label>
+          <label>Marca
+            <input id="p-brand" type="text" required placeholder="Ej. ASUS / AMD">
+          </label>
+          <div class="demo-grid">
+            <label>Precio (S/)
+              <input id="p-price" type="number" min="1" step="0.01" required placeholder="1450">
+            </label>
+            <label>Stock
+              <input id="p-stock" type="number" min="1" step="1" required placeholder="5">
+            </label>
+          </div>
+          <label>Imagen del producto
+            <select id="p-img">
+              <option value="assets/img/gpu-rtx.jpg">Tarjeta Grafica RTX</option>
+              <option value="assets/img/gpu-rx.jpg">Tarjeta Grafica Radeon</option>
+              <option value="assets/img/cpu-ryzen.jpg">Procesador Ryzen</option>
+              <option value="assets/img/ram-ddr5.jpg">Memoria RAM DDR5</option>
+              <option value="assets/img/ssd-nvme.jpg">SSD NVMe</option>
+              <option value="assets/img/case-pc.jpg">Case ATX</option>
+              <option value="assets/img/psu-pc.jpg">Fuente Modular</option>
+              <option value="assets/img/teclado-mecanico.jpg">Teclado Mecanico</option>
+              <option value="assets/img/mouse-gamer.jpg">Mouse Gamer</option>
+            </select>
+          </label>
+          <label>Especificacion
+            <input id="p-spec" type="text" required placeholder="Ej. 12GB GDDR6X, DLSS 3.5">
+          </label>
+          <button class="btn primary full" type="submit">Publicar producto</button>
+        </form>
+
+        <section class="page-card">
+          <h3 style="margin-bottom:10px;">Inventario actual</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Producto</th><th>Precio</th><th>Stock</th><th>Acciones</th></tr></thead>
+              <tbody id="inv-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <section class="page-card">
+        <h3 style="margin-bottom:10px;">Pedidos de clientes</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Codigo</th><th>Cliente</th><th>Ciudad</th><th>Items</th><th>Total</th><th>Estado</th><th>Accion</th></tr></thead>
+            <tbody id="ord-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p><strong>KRONOS PC</strong> — Panel Administrativo de Inventario y Pedidos.</p>
+  </footer>
+
+  <script src="store-core.js?v=3"></script>
+  <script>
+    renderNavbarState();
+    const user = getStore(KEYS.user, null);
+    if (!user || user.rol !== "admin") {
+      document.getElementById("admin-guard").classList.remove("hidden");
+    } else {
+      document.getElementById("admin-panel").classList.remove("hidden");
+      renderAdminView();
+    }
+
+    function renderAdminView() {
+      const prods = getStore(KEYS.prods, [...PRODUCTOS_BASE]);
+      const orders = getStore(KEYS.orders, []);
+      document.getElementById("kpi-prods").textContent = String(prods.length);
+      document.getElementById("kpi-stock").textContent = String(prods.reduce((a, p) => a + Number(p.stock), 0));
+      document.getElementById("kpi-orders").textContent = String(orders.length);
+      document.getElementById("kpi-sales").textContent = `S/ ${orders.reduce((a, o) => a + Number(o.total), 0).toFixed(2)}`;
+
+      const invBody = document.getElementById("inv-body");
+      invBody.innerHTML = prods.map((p) => `
+        <tr>
+          <td><img class="thumb-sm" src="${p.imagen}" alt="">${p.nombre}</td>
+          <td>S/ ${Number(p.precio).toFixed(2)}</td>
+          <td>${p.stock}</td>
+          <td>
+            <button class="btn outline add-stk" data-id="${p.id}" style="padding:3px 8px; font-size:0.75rem;" type="button">+1</button>
+            <button class="btn danger del-p" data-id="${p.id}" style="padding:3px 8px; font-size:0.75rem;" type="button">Borrar</button>
+          </td>
+        </tr>
+      `).join("");
+
+      invBody.querySelectorAll(".add-stk").forEach((b) => {
+        b.onclick = () => {
+          const list = getStore(KEYS.prods, [...PRODUCTOS_BASE]);
+          const pr = list.find((x) => x.id === b.dataset.id);
+          if (pr) pr.stock += 1;
+          setStore(KEYS.prods, list);
+          renderAdminView();
+        };
+      });
+      invBody.querySelectorAll(".del-p").forEach((b) => {
+        b.onclick = () => {
+          const list = getStore(KEYS.prods, [...PRODUCTOS_BASE]).filter((x) => x.id !== b.dataset.id);
+          setStore(KEYS.prods, list);
+          renderAdminView();
+          showToast("Producto eliminado");
+        };
+      });
+
+      const ordBody = document.getElementById("ord-body");
+      if (orders.length === 0) {
+        ordBody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#9ca3af;">Aun no hay pedidos registrados.</td></tr>';
+      } else {
+        ordBody.innerHTML = orders.map((o) => `
+          <tr>
+            <td>${o.codigo}</td>
+            <td>${o.cliente}</td>
+            <td>${o.ciudad || "Lima"}</td>
+            <td>${o.items}</td>
+            <td>S/ ${Number(o.total).toFixed(2)}</td>
+            <td>${o.estado}</td>
+            <td><button class="btn outline adv-ord" data-id="${o.codigo}" style="padding:3px 8px; font-size:0.75rem;" type="button">Avanzar</button></td>
+          </tr>
+        `).join("");
+        ordBody.querySelectorAll(".adv-ord").forEach((b) => {
+          b.onclick = () => {
+            const list = getStore(KEYS.orders, []);
+            const ord = list.find((x) => x.codigo === b.dataset.id);
+            if (ord) ord.estado = ord.estado === "Pendiente" ? "Enviado" : "Entregado";
+            setStore(KEYS.orders, list);
+            renderAdminView();
+          };
+        });
+      }
+    }
+
+    document.getElementById("add-prod-form").onsubmit = (e) => {
+      e.preventDefault();
+      const prods = getStore(KEYS.prods, [...PRODUCTOS_BASE]);
+      const updated = crearProductoCatalogo(prods, {
+        nombre: document.getElementById("p-name").value,
+        categoria: document.getElementById("p-cat").value,
+        marca: document.getElementById("p-brand").value,
+        precio: document.getElementById("p-price").value,
+        stock: document.getElementById("p-stock").value,
+        imagen: document.getElementById("p-img").value,
+        spec: document.getElementById("p-spec").value,
+      });
+      setStore(KEYS.prods, updated);
+      e.target.reset();
+      renderAdminView();
+      showToast("Producto agregado al catalogo");
+    };
+
+    document.getElementById("reset-btn").onclick = () => {
+      setStore(KEYS.prods, [...PRODUCTOS_BASE]);
+      renderAdminView();
+      showToast("Catalogo restaurado");
+    };
+  </script>
+</body>
+</html>
