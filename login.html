@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Iniciar Sesion | KRONOS PC</title>
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
@@ -12,19 +12,14 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <a class="brand" href="index.html">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
-            <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
-            <polyline points="12 8 12 16"></polyline>
-            <polyline points="8 12 16 12"></polyline>
-          </svg>
-        </span>
+        <img class="brand-logo-img" src="assets/img/logo-kronos.jpg" alt="Logo KRONOS PC">
         <div>
           <div class="brand-title">KRONOS PC</div>
           <div class="brand-sub">Hardware &amp; Accesorios de Computo</div>
         </div>
       </a>
       <nav class="nav-links">
+        <button id="theme-toggle-btn" class="nav-btn" type="button">Tema Oscuro</button>
         <a class="nav-btn" href="index.html">Catalogo</a>
         <a class="nav-btn active" href="login.html">Iniciar sesion</a>
         <a class="nav-btn cart-nav" href="checkout.html">Carrito <span id="nav-cart-count" class="cart-badge">0</span></a>
@@ -89,7 +84,7 @@
     <p><strong>KRONOS PC</strong> — Acceso seguro para clientes y administradores.</p>
   </footer>
 
-  <script src="store-core.js?v=3"></script>
+  <script src="store-core.js?v=4"></script>
   <script>
     renderNavbarState();
     const tabLogin = document.getElementById("tab-login");

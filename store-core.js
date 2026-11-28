@@ -21,8 +21,24 @@ const KEYS = {
   cart: "kronospc_carrito_v2",
   user: "kronospc_usuario_v2",
   usersExtra: "kronospc_cuentas_v2",
-  orders: "kronospc_pedidos_v2"
+  orders: "kronospc_pedidos_v2",
+  theme: "kronospc_theme_v1"
 };
+
+function applySavedTheme() {
+  if (typeof document === "undefined") return;
+  const saved = localStorage.getItem(KEYS.theme) || "light";
+  document.documentElement.setAttribute("data-theme", saved);
+  const btn = document.getElementById("theme-toggle-btn");
+  if (btn) btn.textContent = saved === "dark" ? "Tema Claro" : "Tema Oscuro";
+}
+
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute("data-theme") || "light";
+  const next = cur === "dark" ? "light" : "dark";
+  localStorage.setItem(KEYS.theme, next);
+  applySavedTheme();
+}
 
 function filtrarCatalogo(lista, categoria, textoBusqueda, orden = "default") {
   const q = (textoBusqueda || "").trim().toLowerCase();
@@ -93,6 +109,9 @@ function showToast(msg) {
 }
 
 function renderNavbarState() {
+  applySavedTheme();
+  const themeBtn = document.getElementById("theme-toggle-btn");
+  if (themeBtn) themeBtn.onclick = toggleTheme;
   const user = getStore(KEYS.user, null);
   const cart = getStore(KEYS.cart, []);
   const authLink = document.getElementById("nav-auth-link");

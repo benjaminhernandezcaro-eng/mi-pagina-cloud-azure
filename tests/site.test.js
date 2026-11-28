@@ -16,6 +16,7 @@ test("catalogo JSON contiene 10 componentes/accesorios PC sin celulares y con im
   const productos = JSON.parse(fs.readFileSync(path.join(rootDir, "data/productos.json"), "utf8"));
   assert.equal(productos.length, 10);
   assert.equal(fs.existsSync(path.join(rootDir, "assets/img/hero-setup.jpg")), true);
+  assert.equal(fs.existsSync(path.join(rootDir, "assets/img/logo-kronos.jpg")), true);
   for (const p of productos) {
     assert.notEqual(p.categoria, "Celulares");
     assert.ok(p.precio > 0);
