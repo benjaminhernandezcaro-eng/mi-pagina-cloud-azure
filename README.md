@@ -1,18 +1,23 @@
-# AndesTech Store — Tienda Web de Celulares y Hardware PC
+# AndesTech Store — Tienda Web Interactiva (Celulares y Hardware PC)
 
-Tienda web demostrativa de celulares, tarjetas gráficas y componentes de PC con catálogo dinámico, búsqueda, filtros y carrito con cálculo automático en soles (`S/`).
+Tienda web moderna con catalogo tecnologico, animaciones, carrito lateral desplegable, cupon de descuento (`UTP10`), inicio de sesion (Cliente / Admin) y panel de administracion en vivo.
 
-## Cómo se aplican las 3 guías del curso en este proyecto
-1. **Guía 2 (Git y GitHub):** Estructura ordenada (`data/`, `tests/`, `.github/`), `.gitignore`, `CHANGELOG.md`, `SECURITY.md`, plantilla de PR y trabajo por ramas/commits.
-2. **Guía 1 (GitHub Actions):** Workflows automatizados en `.github/workflows/ci.yml` (pruebas unitarias en cada `push`/`pull_request`), `diagnostico.yml` (`workflow_dispatch`) y `pages.yml`.
-3. **Guía 3 (Docker y Nube Azure):** `Dockerfile` con `nginx:1.27-alpine` listo para contenedorizar la tienda y flujo `azure-deploy.yml` preparado para Azure Static Web Apps usando `secrets`.
+## Funcionalidades principales
+- **Catalogo dinamico:** celulares, tarjetas graficas y componentes PC con filtros, busqueda y ordenamiento por precio.
+- **Carrito lateral (Drawer):** control de cantidades (`-` / `+`), calculo automatico de subtotal, IGV (`18%`), cupon `UTP10` (`10%`) y confirmacion de pedido.
+- **Inicio de sesion y registro demo:**
+  - Cliente demo: `cliente@andestech.demo` / `cliente123`
+  - Administrador demo: `admin@andestech.demo` / `admin123`
+- **Panel Admin:** KPIs en tiempo real, agregar/eliminar productos, sumar stock y gestionar pedidos recibidos.
 
-## Ejecución y pruebas locales
+## Aplicacion de las 3 guias del curso
+1. **Guia 2 (Git y GitHub):** ramas `feature/*`, commits descriptivos, `CHANGELOG.md`, `SECURITY.md`, plantilla de PR y datos ficticios en `data/productos.json`.
+2. **Guia 1 (GitHub Actions):** `.github/workflows/ci.yml` (7 pruebas unitarias automaticas en cada `push`), `diagnostico.yml` (`workflow_dispatch`) y `pages.yml`.
+3. **Guia 3 (Docker y Nube Azure):** `Dockerfile` con `nginx:1.27-alpine` y `.github/workflows/azure-deploy.yml` listo para Azure Static Web Apps.
+
+## Prueba local
 ```bash
 npm test
 python -m http.server 8080
 ```
-Abrir `http://localhost:8080` en el navegador.
-
-## Uso responsable
-Catálogo 100% ficticio con fines académicos. No almacena contraseñas, tokens ni datos reales de clientes.
+Abrir `http://localhost:8080`.
