@@ -1,23 +1,18 @@
-# Portal Web Personal en la Nube — Benjamin Hernandez
+# AndesTech Store — Tienda Web de Celulares y Hardware PC
 
-Proyecto propio desarrollado para el curso **Herramientas de Desarrollo** (UTP Ica), integrando **Visual Studio Code**, **Git**, **GitHub Actions** y despliegue en nube (**Azure Static Web Apps Free** / **GitHub Pages**).
+Tienda web demostrativa de celulares, tarjetas gráficas y componentes de PC con catálogo dinámico, búsqueda, filtros y carrito con cálculo automático en soles (`S/`).
 
-## Estructura del proyecto
-- `index.html`: página principal del portafolio y verificación de estado.
-- `styles.css`: estilos responsivos sin librerías externas.
-- `app.js`: interactividad de filtros por categoría y prueba de estado.
-- `package.json` y `tests/site.test.js`: pruebas automáticas con `node --test`.
-- `.github/workflows/ci.yml`: validación automática en cada `push` y `pull_request` hacia `main`.
-- `.github/workflows/diagnostico.yml`: workflow manual (`workflow_dispatch`) según la Guía Teórico-Práctica.
-- `.github/workflows/pages.yml`: publicación automática de respaldo en GitHub Pages.
+## Cómo se aplican las 3 guías del curso en este proyecto
+1. **Guía 2 (Git y GitHub):** Estructura ordenada (`data/`, `tests/`, `.github/`), `.gitignore`, `CHANGELOG.md`, `SECURITY.md`, plantilla de PR y trabajo por ramas/commits.
+2. **Guía 1 (GitHub Actions):** Workflows automatizados en `.github/workflows/ci.yml` (pruebas unitarias en cada `push`/`pull_request`), `diagnostico.yml` (`workflow_dispatch`) y `pages.yml`.
+3. **Guía 3 (Docker y Nube Azure):** `Dockerfile` con `nginx:1.27-alpine` listo para contenedorizar la tienda y flujo `azure-deploy.yml` preparado para Azure Static Web Apps usando `secrets`.
 
-## Prueba local
+## Ejecución y pruebas locales
 ```bash
 npm test
-```
-
-Para abrir la página localmente desde VS Code (Live Server) o con Python:
-```bash
 python -m http.server 8080
 ```
-Luego abrir `http://localhost:8080`.
+Abrir `http://localhost:8080` en el navegador.
+
+## Uso responsable
+Catálogo 100% ficticio con fines académicos. No almacena contraseñas, tokens ni datos reales de clientes.

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "CEL-01",
+    "nombre": "Galaxy A55 5G 256GB",
+    "categoria": "Celulares",
+    "marca": "Samsung",
+    "precio": 1499.00,
+    "stock": 8,
+    "spec": "Pantalla AMOLED 6.6\", 8GB RAM, 5G"
+  },
+  {
+    "id": "CEL-02",
+    "nombre": "Redmi Note 13 Pro 256GB",
+    "categoria": "Celulares",
+    "marca": "Xiaomi",
+    "precio": 1099.00,
+    "stock": 12,
+    "spec": "Camara 200MP, Carga rapida 67W"
+  },
+  {
+    "id": "GPU-01",
+    "nombre": "GeForce RTX 4060 8GB GDDR6",
+    "categoria": "Graficas",
+    "marca": "NVIDIA / ASUS",
+    "precio": 1390.00,
+    "stock": 5,
+    "spec": "DLSS 3, Ray Tracing, Dual Fan"
+  },
+  {
+    "id": "GPU-02",
+    "nombre": "Radeon RX 7600 8GB OC",
+    "categoria": "Graficas",
+    "marca": "AMD / Gigabyte",
+    "precio": 1180.00,
+    "stock": 4,
+    "spec": "Arquitectura RDNA 3, PCIe 4.0"
+  },
+  {
+    "id": "PC-01",
+    "nombre": "Procesador Ryzen 5 7600",
+    "categoria": "Componentes PC",
+    "marca": "AMD",
+    "precio": 890.00,
+    "stock": 7,
+    "spec": "6 nucleos, 12 hilos, Socket AM5"
+  },
+  {
+    "id": "PC-02",
+    "nombre": "SSD NVMe 1TB PCIe 4.0",
+    "categoria": "Componentes PC",
+    "marca": "Kingston",
+    "precio": 285.00,
+    "stock": 15,
+    "spec": "Lectura 3500 MB/s, M.2 2280"
+  },
+  {
+    "id": "PC-03",
+    "nombre": "Memoria RAM 16GB DDR5 5600MHz",
+    "categoria": "Componentes PC",
+    "marca": "Corsair",
+    "precio": 260.00,
+    "stock": 10,
+    "spec": "Perfil XMP, disipador aluminio"
+  },
+  {
+    "id": "ACC-01",
+    "nombre": "Monitor Gamer 24\" 165Hz IPS",
+    "categoria": "Componentes PC",
+    "marca": "LG UltraGear",
+    "precio": 680.00,
+    "stock": 6,
+    "spec": "1ms MBR, FreeSync, HDMI/DP"
+  }
+]
