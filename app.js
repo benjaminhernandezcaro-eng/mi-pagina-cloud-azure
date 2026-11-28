@@ -136,13 +136,17 @@ if (typeof document !== "undefined") {
     renderCarrito();
   });
 
+  renderCatalogo();
+
   fetch("./data/productos.json")
     .then((r) => (r.ok ? r.json() : PRODUCTOS_RESPALDO))
     .then((data) => {
-      if (Array.isArray(data) && data.length > 0) catalogo = data;
-      renderCatalogo();
+      if (Array.isArray(data) && data.length > 0) {
+        catalogo = data;
+        renderCatalogo();
+      }
     })
-    .catch(() => renderCatalogo());
+    .catch(() => {});
 }
 
 if (typeof module !== "undefined") {
