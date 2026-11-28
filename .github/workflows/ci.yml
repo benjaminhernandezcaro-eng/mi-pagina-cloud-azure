@@ -1,4 +1,4 @@
-name: CI Node.js y Validacion
+name: CI Tienda AndesTech
 
 on:
   push:
@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 jobs:
-  test:
+  validar-tienda:
     runs-on: ubuntu-latest
     steps:
       - name: Descargar codigo del repositorio
@@ -21,11 +21,12 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Verificar archivos esenciales
+      - name: Verificar estructura y catalogo JSON
         run: |
           ls -la
           test -f README.md
-          test -f index.html
+          test -f Dockerfile
+          test -f data/productos.json
 
-      - name: Ejecutar pruebas unitarias
+      - name: Ejecutar pruebas de catalogo y carrito
         run: npm test

@@ -1,0 +1,24 @@
+name: Despliegue en Azure Static Web Apps (Plantilla Guia 3)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy_azure_swa:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar codigo
+        uses: actions/checkout@v4
+
+      - name: Verificar secreto configurado antes de desplegar
+        env:
+          SWA_TOKEN: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+        run: |
+          if [ -z "$SWA_TOKEN" ]; then
+            echo "Falta configurar el secret AZURE_STATIC_WEB_APPS_API_TOKEN al crear la Static Web App en Azure."
+            exit 0
+          fi
+          echo "Token de Azure Static Web Apps detectado correctamente."

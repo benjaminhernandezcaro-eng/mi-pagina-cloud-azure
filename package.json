@@ -1,7 +1,7 @@
 {
-  "name": "mi-pagina-cloud-azure",
-  "version": "1.0.0",
-  "description": "Portafolio web personal para despliegue en Azure Static Web Apps y GitHub Actions",
+  "name": "andestech-store",
+  "version": "1.1.0",
+  "description": "AndesTech Store - Tienda web de celulares, tarjetas graficas y componentes PC",
   "scripts": {
     "test": "node --test tests/site.test.js"
   },
