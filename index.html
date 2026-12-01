@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>KRONOS PC | Hardware, Tarjetas Graficas y Accesorios</title>
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
@@ -35,11 +35,11 @@
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <span class="hero-tag">Stock actualizado · Cupon UTP10 (10% dcto.) · Envios a todo el Peru</span>
+        <span class="hero-tag"><span class="pulse-dot"></span> Stock actualizado · Cupon UTP10 (10% dcto.) · Envios a todo el Peru</span>
         <h1>Rendimiento real para tu PC. Procesadores, graficas y accesorios listos para envio.</h1>
         <p class="hero-desc">
-          Arma o potencia tu computadora con tarjetas graficas RTX y Radeon, procesadores Ryzen AM5,
-          memorias DDR5, SSD NVMe y perifericos con garantia oficial.
+          Arma o potencia tu computadora con tarjetas graficas RTX y Radeon, procesadores Ryzen e Intel,
+          memorias DDR5, SSD NVMe, cases y perifericos con garantia oficial.
         </p>
         <div class="hero-actions">
           <a href="#catalogo" class="hero-btn">Armar mi pedido &darr;</a>
@@ -48,10 +48,32 @@
       </div>
       <div class="hero-visual">
         <img src="assets/img/hero-setup.jpg" alt="PC gamer armada con tarjeta grafica RTX y refrigeracion">
-        <div class="hero-caption">Armado profesional · Garantia de 12 meses · Soporte tecnico</div>
+        <div class="hero-caption">Armado profesional · 31 productos disponibles · Garantia de 12 meses</div>
       </div>
     </div>
   </section>
+
+  <!-- Cinta animada de marcas y promociones -->
+  <div class="promo-ticker" aria-label="Marcas y beneficios destacados">
+    <div class="ticker-track">
+      <span>NVIDIA RTX 4070 SUPER</span>
+      <span>AMD RYZEN AM5 &amp; INTEL</span>
+      <span>CORSAIR &amp; G.SKILL DDR5</span>
+      <span>SAMSUNG 990 PRO NVMe</span>
+      <span>LIAN LI &amp; NZXT FLOW</span>
+      <span>RAZER · LOGITECH · HYPERX</span>
+      <span>CUPON UTP10 = 10% DCTO.</span>
+      <span>GARANTIA OFICIAL 12 MESES</span>
+      <span>NVIDIA RTX 4070 SUPER</span>
+      <span>AMD RYZEN AM5 &amp; INTEL</span>
+      <span>CORSAIR &amp; G.SKILL DDR5</span>
+      <span>SAMSUNG 990 PRO NVMe</span>
+      <span>LIAN LI &amp; NZXT FLOW</span>
+      <span>RAZER · LOGITECH · HYPERX</span>
+      <span>CUPON UTP10 = 10% DCTO.</span>
+      <span>GARANTIA OFICIAL 12 MESES</span>
+    </div>
+  </div>
 
   <!-- Layout principal con panel vertical de categorias a la izquierda y catalogo a la derecha -->
   <main id="catalogo" class="container main-section">
@@ -66,25 +88,25 @@
           <h3 class="sidebar-title">Categorias</h3>
           <div class="cat-vertical-list" role="group" aria-label="Categorias de hardware">
             <button class="filter-btn active" data-cat="Todos" type="button">
-              <span>Todos los productos</span><span class="cat-count" data-count-for="Todos">10</span>
+              <span>Todos los productos</span><span class="cat-count" data-count-for="Todos">31</span>
             </button>
             <button class="filter-btn" data-cat="Tarjetas Graficas" type="button">
-              <span>Tarjetas Graficas</span><span class="cat-count" data-count-for="Tarjetas Graficas">2</span>
+              <span>Tarjetas Graficas</span><span class="cat-count" data-count-for="Tarjetas Graficas">4</span>
             </button>
             <button class="filter-btn" data-cat="Procesadores" type="button">
-              <span>Procesadores</span><span class="cat-count" data-count-for="Procesadores">2</span>
+              <span>Procesadores</span><span class="cat-count" data-count-for="Procesadores">4</span>
             </button>
             <button class="filter-btn" data-cat="Memoria RAM" type="button">
-              <span>Memoria RAM</span><span class="cat-count" data-count-for="Memoria RAM">1</span>
+              <span>Memoria RAM</span><span class="cat-count" data-count-for="Memoria RAM">4</span>
             </button>
             <button class="filter-btn" data-cat="Almacenamiento SSD" type="button">
-              <span>Almacenamiento SSD</span><span class="cat-count" data-count-for="Almacenamiento SSD">1</span>
+              <span>Almacenamiento SSD</span><span class="cat-count" data-count-for="Almacenamiento SSD">4</span>
             </button>
             <button class="filter-btn" data-cat="Case y Fuentes" type="button">
-              <span>Case y Fuentes</span><span class="cat-count" data-count-for="Case y Fuentes">2</span>
+              <span>Case y Fuentes</span><span class="cat-count" data-count-for="Case y Fuentes">6</span>
             </button>
             <button class="filter-btn" data-cat="Accesorios" type="button">
-              <span>Accesorios</span><span class="cat-count" data-count-for="Accesorios">2</span>
+              <span>Accesorios</span><span class="cat-count" data-count-for="Accesorios">9</span>
             </button>
           </div>
         </div>
@@ -120,7 +142,7 @@
         <div class="section-top">
           <div>
             <h2>Catalogo de Componentes y Accesorios</h2>
-            <span id="result-count" class="result-count">10 productos</span>
+            <span id="result-count" class="result-count">31 productos</span>
           </div>
           <div class="view-toggle" role="group" aria-label="Modo de visualizacion">
             <button id="view-grid-btn" class="view-btn active" type="button">Cuadricula</button>
@@ -236,7 +258,7 @@
     </div>
   </footer>
 
-  <script src="store-core.js?v=5"></script>
-  <script src="app.js?v=5"></script>
+  <script src="store-core.js?v=6"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>

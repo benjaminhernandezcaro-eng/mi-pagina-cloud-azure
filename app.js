@@ -212,3 +212,22 @@ document.getElementById("clear-drawer-btn").addEventListener("click", () => {
 
 renderNavbarState();
 renderCatalogo();
+
+// Animacion al hacer scroll sobre tarjetas informativas y pasos
+const revealEls = document.querySelectorAll(".info-card, .steps-banner, .step-item");
+if ("IntersectionObserver" in window) {
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("in-view");
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach((el, idx) => {
+    el.style.setProperty("--d", `${idx * 70}ms`);
+    obs.observe(el);
+  });
+} else {
+  revealEls.forEach((el) => el.classList.add("in-view"));
+}

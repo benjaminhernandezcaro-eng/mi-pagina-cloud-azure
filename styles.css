@@ -177,12 +177,24 @@ body {
   animation: cartBump 0.35s ease;
 }
 
-/* Hero Verdecito Combinado */
+/* Hero Verdecito Combinado + Efecto Dinamico */
 .hero {
   background: var(--hero-bg);
   color: var(--hero-text);
   border-bottom: 1px solid var(--border);
   padding: 36px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -40% -15%;
+  background: radial-gradient(circle at 25% 30%, rgba(52, 211, 153, 0.28), transparent 45%),
+              radial-gradient(circle at 80% 70%, rgba(16, 185, 129, 0.24), transparent 50%);
+  animation: heroGlow 8s ease-in-out infinite alternate;
+  pointer-events: none;
 }
 
 .hero-grid {
@@ -190,10 +202,14 @@ body {
   grid-template-columns: 1.15fr 1fr;
   gap: 28px;
   align-items: center;
+  position: relative;
+  z-index: 1;
 }
 
 .hero-tag {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-size: 0.78rem;
   font-weight: 600;
   color: #ffffff;
@@ -202,6 +218,15 @@ body {
   padding: 4px 12px;
   border-radius: 999px;
   margin-bottom: 12px;
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #6ee7b7;
+  box-shadow: 0 0 0 0 rgba(110, 231, 183, 0.8);
+  animation: pulseDot 1.8s infinite;
 }
 
 .hero h1 {
@@ -218,7 +243,7 @@ body {
 }
 
 .hero-copy {
-  animation: fadeInSoft 0.45s ease;
+  animation: fadeInSoft 0.55s ease;
 }
 
 .hero-actions {
@@ -237,13 +262,26 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  position: relative;
+  overflow: hidden;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
+.hero-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 70%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(5, 150, 105, 0.28), transparent);
+  animation: btnSweep 3.4s ease-in-out infinite;
+}
+
 .hero-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
 }
 
 .hero-btn.secondary {
@@ -251,6 +289,10 @@ body {
   color: #ffffff;
   border: 1px solid rgba(255, 255, 255, 0.38);
   box-shadow: none;
+}
+
+.hero-btn.secondary::after {
+  display: none;
 }
 
 .hero-btn.secondary:hover {
@@ -261,9 +303,43 @@ body {
   position: relative;
   border-radius: 14px;
   overflow: hidden;
-  border: 2px solid rgba(255, 255, 255, 0.25);
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.32);
-  animation: fadeInSoft 0.45s ease;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.35);
+  animation: fadeInSoft 0.55s ease, heroFloat 5s ease-in-out infinite;
+}
+
+/* Cinta animada de marcas */
+.promo-ticker {
+  background: #064e3b;
+  color: #ecfdf5;
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 9px 0;
+}
+
+.ticker-track {
+  display: inline-flex;
+  gap: 32px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.promo-ticker:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+.ticker-track span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ticker-track span::before {
+  content: "◆";
+  color: #34d399;
 }
 
 .hero-visual img {
@@ -942,19 +1018,32 @@ table.data-table th {
 .info-card {
   background: var(--surface);
   border: 1px solid var(--border);
+  border-top: 3px solid var(--primary);
   border-radius: 12px;
   padding: 16px;
   box-shadow: var(--shadow);
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  transition-delay: var(--d, 0ms);
+}
+
+.info-card.in-view {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .info-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-6px) scale(1.02);
   border-color: var(--primary);
+  box-shadow: 0 14px 28px rgba(5, 150, 105, 0.18);
+  transition-delay: 0ms;
 }
 
 .info-pill {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-size: 0.7rem;
   font-weight: 800;
   text-transform: uppercase;
@@ -964,6 +1053,15 @@ table.data-table th {
   padding: 3px 9px;
   border-radius: 999px;
   margin-bottom: 8px;
+}
+
+.info-pill::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary);
+  animation: pulseDot 2s infinite;
 }
 
 .info-card h3 {
@@ -981,6 +1079,15 @@ table.data-table th {
   flex-direction: column;
   gap: 14px;
   background: var(--surface);
+  border-left: 4px solid var(--primary);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: transform 0.45s ease, opacity 0.45s ease;
+}
+
+.steps-banner.in-view {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .steps-row {
@@ -999,11 +1106,51 @@ table.data-table th {
   gap: 4px;
   font-size: 0.82rem;
   color: var(--muted);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: transform 0.35s ease, opacity 0.35s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  transition-delay: var(--d, 0ms);
+}
+
+.step-item.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.step-item:hover {
+  transform: translateY(-4px);
+  border-color: var(--primary);
+  box-shadow: 0 8px 20px rgba(5, 150, 105, 0.14);
+  transition-delay: 0ms;
 }
 
 .step-item strong {
   color: var(--primary);
   font-size: 0.9rem;
+}
+
+/* Checkout Payment Panel */
+.pay-panel {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  animation: fadeInSoft 0.25s ease;
+}
+
+.yape-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.yape-qr {
+  width: 78px;
+  height: 78px;
+  min-width: 78px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
 }
 
 .footer {
@@ -1095,14 +1242,40 @@ table.data-table th {
 }
 
 @keyframes cardReveal {
-  from { opacity: 0; transform: translateY(14px) scale(0.98); }
+  from { opacity: 0; transform: translateY(16px) scale(0.97); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 @keyframes cartBump {
   0% { transform: scale(1); }
-  50% { transform: scale(1.09); }
+  50% { transform: scale(1.12); }
   100% { transform: scale(1); }
+}
+
+@keyframes heroFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes heroGlow {
+  from { transform: translate3d(-2%, -2%, 0) scale(1); opacity: 0.85; }
+  to { transform: translate3d(2%, 2%, 0) scale(1.06); opacity: 1; }
+}
+
+@keyframes pulseDot {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+  70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+@keyframes btnSweep {
+  0% { left: -120%; }
+  45%, 100% { left: 140%; }
+}
+
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
 
 @media (max-width: 960px) {

@@ -15,9 +15,9 @@ test("existen todas las paginas de KRONOS PC, Dockerfile y archivos base", () =>
   assert.equal(indexHtml.includes("site-footer"), true);
 });
 
-test("catalogo JSON contiene 10 componentes/accesorios PC sin celulares y con imagenes reales", () => {
+test("catalogo JSON contiene 31 componentes/accesorios PC sin celulares y con imagenes reales", () => {
   const productos = JSON.parse(fs.readFileSync(path.join(rootDir, "data/productos.json"), "utf8"));
-  assert.equal(productos.length, 10);
+  assert.equal(productos.length, 31);
   assert.equal(fs.existsSync(path.join(rootDir, "assets/img/hero-setup.jpg")), true);
   assert.equal(fs.existsSync(path.join(rootDir, "assets/img/logo-kronos.jpg")), true);
   for (const p of productos) {
@@ -30,12 +30,12 @@ test("catalogo JSON contiene 10 componentes/accesorios PC sin celulares y con im
 test("filtrarCatalogo filtra tarjetas graficas, procesadores, accesorios y ordena precios", () => {
   const productos = JSON.parse(fs.readFileSync(path.join(rootDir, "data/productos.json"), "utf8"));
   const gpus = filtrarCatalogo(productos, "Tarjetas Graficas", "", "price-asc");
-  assert.equal(gpus.length, 2);
+  assert.equal(gpus.length, 4);
   assert.ok(gpus[0].precio <= gpus[1].precio);
   const acc = filtrarCatalogo(productos, "Accesorios", "mouse");
-  assert.equal(acc.length, 1);
+  assert.equal(acc.length, 5);
   const ryzen = filtrarCatalogo(productos, "Procesadores", "Ryzen");
-  assert.equal(ryzen.length, 2);
+  assert.equal(ryzen.length, 3);
 });
 
 test("calcularTotalesCarrito calcula total, subtotal, IGV y cupon UTP10", () => {
