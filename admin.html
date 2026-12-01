@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Panel Administrador | KRONOS PC</title>
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
@@ -36,22 +36,25 @@
 
     <div id="admin-panel" class="hidden">
       <div class="section-top">
-        <h2>Panel de Control — Administrador</h2>
+        <div>
+          <h2>Panel de Control — Administrador</h2>
+          <p class="brand-meta">Control en vivo de catalogo (31+ productos), stock y flujo completo de pedidos.</p>
+        </div>
         <button id="reset-btn" class="btn outline" type="button">Restaurar catalogo base</button>
       </div>
 
       <div class="admin-kpis">
-        <div class="kpi-card"><span>Productos activos</span><strong id="kpi-prods">0</strong></div>
-        <div class="kpi-card"><span>Unidades en stock</span><strong id="kpi-stock">0</strong></div>
-        <div class="kpi-card"><span>Pedidos recibidos</span><strong id="kpi-orders">0</strong></div>
-        <div class="kpi-card"><span>Ventas registradas</span><strong id="kpi-sales">S/ 0.00</strong></div>
+        <div class="kpi-card" style="--i:0;"><span class="kpi-label">Productos activos</span><strong id="kpi-prods">0</strong><small class="kpi-sub">En tienda publica</small></div>
+        <div class="kpi-card" style="--i:1;"><span class="kpi-label">Unidades en stock</span><strong id="kpi-stock">0</strong><small class="kpi-sub">Disponibles para envio</small></div>
+        <div class="kpi-card" style="--i:2;"><span class="kpi-label">Pedidos recibidos</span><strong id="kpi-orders">0</strong><small id="kpi-orders-sub" class="kpi-sub">0 activos</small></div>
+        <div class="kpi-card" style="--i:3;"><span class="kpi-label">Ventas registradas</span><strong id="kpi-sales">S/ 0.00</strong><small class="kpi-sub">Excluye cancelados</small></div>
       </div>
 
       <div class="admin-grid">
         <form id="add-prod-form" class="page-card stack-form">
           <h3>Agregar producto al catalogo</h3>
           <label>Nombre
-            <input id="p-name" type="text" required placeholder="Ej. GeForce RTX 4070 Super">
+            <input id="p-name" type="text" required placeholder="Ej. GeForce RTX 4080 Super">
           </label>
           <label>Categoria
             <select id="p-cat">
@@ -88,14 +91,17 @@
             </select>
           </label>
           <label>Especificacion
-            <input id="p-spec" type="text" required placeholder="Ej. 12GB GDDR6X, DLSS 3.5">
+            <input id="p-spec" type="text" required placeholder="Ej. 16GB GDDR6X, DLSS 3.5">
           </label>
-          <button class="btn primary full" type="submit">Publicar producto</button>
+          <button class="btn primary full" type="submit">Publicar producto (+1 al catalogo)</button>
         </form>
 
         <section class="page-card">
-          <h3 style="margin-bottom:10px;">Inventario actual</h3>
-          <div class="table-wrap">
+          <div class="section-top" style="margin-bottom:12px;">
+            <h3>Inventario actual</h3>
+            <input id="inv-search" type="search" placeholder="Filtrar producto..." style="max-width:220px;">
+          </div>
+          <div class="table-wrap" style="max-height:480px; overflow-y:auto;">
             <table class="data-table">
               <thead><tr><th>Producto</th><th>Precio</th><th>Stock</th><th>Acciones</th></tr></thead>
               <tbody id="inv-body"></tbody>
@@ -105,10 +111,25 @@
       </div>
 
       <section class="page-card">
-        <h3 style="margin-bottom:10px;">Pedidos de clientes</h3>
+        <div class="section-top" style="margin-bottom:12px;">
+          <div>
+            <h3>Pedidos de clientes</h3>
+            <p class="brand-meta">Marca pedidos como Enviado, Entregado o Cancelado en un clic.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <select id="ord-filter" aria-label="Filtrar pedidos por estado" style="width:auto;">
+              <option value="Todos">Todos los estados</option>
+              <option value="Pendiente">Pendiente</option>
+              <option value="Enviado">Enviado</option>
+              <option value="Entregado">Entregado</option>
+              <option value="Cancelado">Cancelado</option>
+            </select>
+            <button id="demo-order-btn" class="btn outline" type="button">+ Pedido de prueba</button>
+          </div>
+        </div>
         <div class="table-wrap">
           <table class="data-table">
-            <thead><tr><th>Codigo</th><th>Cliente</th><th>Ciudad</th><th>Items</th><th>Total</th><th>Estado</th><th>Accion</th></tr></thead>
+            <thead><tr><th>Codigo</th><th>Cliente</th><th>Ciudad</th><th>Items</th><th>Total</th><th>Estado</th><th>Gestion de envio</th></tr></thead>
             <tbody id="ord-body"></tbody>
           </table>
         </div>
@@ -120,7 +141,7 @@
     <p><strong>KRONOS PC</strong> — Panel Administrativo de Inventario y Pedidos.</p>
   </footer>
 
-  <script src="store-core.js?v=4"></script>
+  <script src="store-core.js?v=7"></script>
   <script>
     renderNavbarState();
     const user = getStore(KEYS.user, null);
@@ -131,27 +152,55 @@
       renderAdminView();
     }
 
+    function estadoClase(estado) {
+      const e = (estado || "Pendiente").toLowerCase();
+      if (e === "enviado") return "enviado";
+      if (e === "entregado") return "entregado";
+      if (e === "cancelado") return "cancelado";
+      return "pendiente";
+    }
+
     function renderAdminView() {
       const prods = getStore(KEYS.prods, [...PRODUCTOS_BASE]);
       const orders = getStore(KEYS.orders, []);
+      const invQ = (document.getElementById("inv-search")?.value || "").trim().toLowerCase();
+      const ordFilter = document.getElementById("ord-filter")?.value || "Todos";
+
+      const activas = orders.filter((o) => o.estado !== "Cancelado");
+      const canceladas = orders.length - activas.length;
+
       document.getElementById("kpi-prods").textContent = String(prods.length);
       document.getElementById("kpi-stock").textContent = String(prods.reduce((a, p) => a + Number(p.stock), 0));
       document.getElementById("kpi-orders").textContent = String(orders.length);
-      document.getElementById("kpi-sales").textContent = `S/ ${orders.reduce((a, o) => a + Number(o.total), 0).toFixed(2)}`;
+      document.getElementById("kpi-orders-sub").textContent = `${activas.length} activos · ${canceladas} cancelados`;
+      document.getElementById("kpi-sales").textContent = `S/ ${activas.reduce((a, o) => a + Number(o.total), 0).toFixed(2)}`;
 
+      const invFiltrado = invQ ? prods.filter((p) => p.nombre.toLowerCase().includes(invQ) || p.categoria.toLowerCase().includes(invQ)) : prods;
       const invBody = document.getElementById("inv-body");
-      invBody.innerHTML = prods.map((p) => `
-        <tr>
-          <td><img class="thumb-sm" src="${p.imagen}" alt="">${p.nombre}</td>
+      invBody.innerHTML = invFiltrado.map((p, idx) => `
+        <tr class="admin-row-anim" style="--i:${Math.min(idx, 12)};">
+          <td><img class="thumb-sm" src="${p.imagen}" alt=""><strong>${p.nombre}</strong><div class="brand-meta">${p.categoria}</div></td>
           <td>S/ ${Number(p.precio).toFixed(2)}</td>
-          <td>${p.stock}</td>
+          <td><strong>${p.stock}</strong></td>
           <td>
-            <button class="btn outline add-stk" data-id="${p.id}" style="padding:3px 8px; font-size:0.75rem;" type="button">+1</button>
-            <button class="btn danger del-p" data-id="${p.id}" style="padding:3px 8px; font-size:0.75rem;" type="button">Borrar</button>
+            <div style="display:flex; gap:5px; flex-wrap:wrap;">
+              <button class="btn outline sub-stk" data-id="${p.id}" style="padding:3px 8px; font-size:0.75rem;" type="button">-1</button>
+              <button class="btn outline add-stk" data-id="${p.id}" style="padding:3px 8px; font-size:0.75rem;" type="button">+1</button>
+              <button class="btn danger del-p" data-id="${p.id}" style="padding:3px 8px; font-size:0.75rem;" type="button">Borrar</button>
+            </div>
           </td>
         </tr>
       `).join("");
 
+      invBody.querySelectorAll(".sub-stk").forEach((b) => {
+        b.onclick = () => {
+          const list = getStore(KEYS.prods, [...PRODUCTOS_BASE]);
+          const pr = list.find((x) => x.id === b.dataset.id);
+          if (pr && pr.stock > 0) pr.stock -= 1;
+          setStore(KEYS.prods, list);
+          renderAdminView();
+        };
+      });
       invBody.querySelectorAll(".add-stk").forEach((b) => {
         b.onclick = () => {
           const list = getStore(KEYS.prods, [...PRODUCTOS_BASE]);
@@ -166,36 +215,76 @@
           const list = getStore(KEYS.prods, [...PRODUCTOS_BASE]).filter((x) => x.id !== b.dataset.id);
           setStore(KEYS.prods, list);
           renderAdminView();
-          showToast("Producto eliminado");
+          showToast("Producto eliminado del inventario");
         };
       });
 
       const ordBody = document.getElementById("ord-body");
-      if (orders.length === 0) {
-        ordBody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#9ca3af;">Aun no hay pedidos registrados.</td></tr>';
+      const ordFiltrados = ordFilter === "Todos" ? orders : orders.filter((o) => o.estado === ordFilter);
+      if (ordFiltrados.length === 0) {
+        ordBody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:var(--muted); padding:18px;">No hay pedidos en este estado. Puedes generar un "+ Pedido de prueba" o confirmar una compra en Checkout.</td></tr>';
       } else {
-        ordBody.innerHTML = orders.map((o) => `
-          <tr>
-            <td>${o.codigo}</td>
+        ordBody.innerHTML = ordFiltrados.map((o, idx) => `
+          <tr class="admin-row-anim" style="--i:${Math.min(idx, 10)};">
+            <td><strong>${o.codigo}</strong></td>
             <td>${o.cliente}</td>
             <td>${o.ciudad || "Lima"}</td>
             <td>${o.items}</td>
-            <td>S/ ${Number(o.total).toFixed(2)}</td>
-            <td>${o.estado}</td>
-            <td><button class="btn outline adv-ord" data-id="${o.codigo}" style="padding:3px 8px; font-size:0.75rem;" type="button">Avanzar</button></td>
+            <td><strong>S/ ${Number(o.total).toFixed(2)}</strong></td>
+            <td><span class="status-badge ${estadoClase(o.estado)}">${o.estado}</span></td>
+            <td>
+              <div class="ord-actions">
+                <button class="btn outline set-ord" data-id="${o.codigo}" data-st="Enviado" type="button" ${o.estado === "Enviado" || o.estado === "Cancelado" ? "disabled" : ""}>Enviar</button>
+                <button class="btn success set-ord" data-id="${o.codigo}" data-st="Entregado" type="button" ${o.estado === "Entregado" || o.estado === "Cancelado" ? "disabled" : ""}>Entregar</button>
+                <button class="btn danger set-ord" data-id="${o.codigo}" data-st="Cancelado" type="button" ${o.estado === "Cancelado" ? "disabled" : ""}>Cancelar</button>
+                <button class="btn outline del-ord" data-id="${o.codigo}" type="button" title="Eliminar registro">&times;</button>
+              </div>
+            </td>
           </tr>
         `).join("");
-        ordBody.querySelectorAll(".adv-ord").forEach((b) => {
+
+        ordBody.querySelectorAll(".set-ord").forEach((b) => {
           b.onclick = () => {
             const list = getStore(KEYS.orders, []);
             const ord = list.find((x) => x.codigo === b.dataset.id);
-            if (ord) ord.estado = ord.estado === "Pendiente" ? "Enviado" : "Entregado";
+            if (ord) {
+              ord.estado = b.dataset.st;
+              setStore(KEYS.orders, list);
+              renderAdminView();
+              showToast(`Pedido ${ord.codigo} marcado como ${ord.estado}`);
+            }
+          };
+        });
+
+        ordBody.querySelectorAll(".del-ord").forEach((b) => {
+          b.onclick = () => {
+            const list = getStore(KEYS.orders, []).filter((x) => x.codigo !== b.dataset.id);
             setStore(KEYS.orders, list);
             renderAdminView();
+            showToast("Registro de pedido eliminado");
           };
         });
       }
     }
+
+    document.getElementById("inv-search").addEventListener("input", renderAdminView);
+    document.getElementById("ord-filter").addEventListener("change", renderAdminView);
+
+    document.getElementById("demo-order-btn").onclick = () => {
+      const orders = getStore(KEYS.orders, []);
+      const codigo = "KRN-" + Math.floor(1000 + Math.random() * 9000);
+      orders.unshift({
+        codigo,
+        cliente: "Cliente Demo UTP",
+        ciudad: "Lima",
+        items: 2,
+        total: 1650.00,
+        estado: "Pendiente"
+      });
+      setStore(KEYS.orders, orders);
+      renderAdminView();
+      showToast(`Pedido demo ${codigo} creado`);
+    };
 
     document.getElementById("add-prod-form").onsubmit = (e) => {
       e.preventDefault();
@@ -212,13 +301,13 @@
       setStore(KEYS.prods, updated);
       e.target.reset();
       renderAdminView();
-      showToast("Producto agregado al catalogo");
+      showToast(`Producto agregado (total: ${updated.length})`);
     };
 
     document.getElementById("reset-btn").onclick = () => {
       setStore(KEYS.prods, [...PRODUCTOS_BASE]);
       renderAdminView();
-      showToast("Catalogo restaurado");
+      showToast(`Catalogo base restaurado (${PRODUCTOS_BASE.length} productos)`);
     };
   </script>
 </body>

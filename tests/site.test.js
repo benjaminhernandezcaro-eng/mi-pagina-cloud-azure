@@ -12,7 +12,12 @@ test("existen todas las paginas de KRONOS PC, Dockerfile y archivos base", () =>
   }
   const indexHtml = fs.readFileSync(path.join(rootDir, "index.html"), "utf8");
   assert.equal(indexHtml.includes("catalog-sidebar"), true);
+  assert.equal(indexHtml.includes("showcase-section"), true);
   assert.equal(indexHtml.includes("site-footer"), true);
+  const adminHtml = fs.readFileSync(path.join(rootDir, "admin.html"), "utf8");
+  assert.equal(adminHtml.includes("Enviar"), true);
+  assert.equal(adminHtml.includes("Entregar"), true);
+  assert.equal(adminHtml.includes("Cancelar"), true);
 });
 
 test("catalogo JSON contiene 31 componentes/accesorios PC sin celulares y con imagenes reales", () => {

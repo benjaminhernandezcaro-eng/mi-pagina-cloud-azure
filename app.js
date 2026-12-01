@@ -213,8 +213,21 @@ document.getElementById("clear-drawer-btn").addEventListener("click", () => {
 renderNavbarState();
 renderCatalogo();
 
-// Animacion al hacer scroll sobre tarjetas informativas y pasos
-const revealEls = document.querySelectorAll(".info-card, .steps-banner, .step-item");
+document.querySelectorAll(".showcase-card[data-jump-cat]").forEach((card) => {
+  card.addEventListener("click", () => {
+    const targetCat = card.dataset.jumpCat;
+    categoriaActiva = targetCat;
+    document.querySelectorAll(".filter-btn").forEach((b) => {
+      b.classList.toggle("active", b.dataset.cat === targetCat);
+    });
+    renderCatalogo();
+    const catEl = document.getElementById("catalogo");
+    if (catEl) catEl.scrollIntoView({ behavior: "smooth" });
+  });
+});
+
+// Animacion al hacer scroll sobre tarjetas informativas, especialidades y pasos
+const revealEls = document.querySelectorAll(".showcase-card, .info-card, .steps-banner, .step-item");
 if ("IntersectionObserver" in window) {
   const obs = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
@@ -225,7 +238,7 @@ if ("IntersectionObserver" in window) {
     });
   }, { threshold: 0.12 });
   revealEls.forEach((el, idx) => {
-    el.style.setProperty("--d", `${idx * 70}ms`);
+    el.style.setProperty("--d", `${(idx % 6) * 65}ms`);
     obs.observe(el);
   });
 } else {
