@@ -1,10 +1,16 @@
 let categoriaActiva = "Todos";
 let ordenActivo = "default";
+let rangoPrecioActivo = "all";
+let vistaCatalogo = "grid";
 
 const gridEl = document.getElementById("catalog-grid");
 const countEl = document.getElementById("result-count");
 const searchInput = document.getElementById("search-input");
 const sortSelect = document.getElementById("sort-select");
+const priceRangeSelect = document.getElementById("price-range-select");
+const resetFiltersBtn = document.getElementById("reset-filters-btn");
+const viewGridBtn = document.getElementById("view-grid-btn");
+const viewListBtn = document.getElementById("view-list-btn");
 
 const drawer = document.getElementById("cart-drawer");
 const backdrop = document.getElementById("cart-backdrop");
@@ -13,6 +19,21 @@ const closeDrawerBtn = document.getElementById("close-drawer-btn");
 
 function getCatalogo() {
   return getStore(KEYS.prods, [...PRODUCTOS_BASE]);
+}
+
+function aplicarRangoPrecio(lista, rango) {
+  if (rango === "under-300") return lista.filter((p) => Number(p.precio) <= 300);
+  if (rango === "300-1000") return lista.filter((p) => Number(p.precio) > 300 && Number(p.precio) <= 1000);
+  if (rango === "over-1000") return lista.filter((p) => Number(p.precio) > 1000);
+  return lista;
+}
+
+function actualizarContadoresCategorias(prods) {
+  document.querySelectorAll("[data-count-for]").forEach((badge) => {
+    const cat = badge.dataset.countFor;
+    const total = cat === "Todos" ? prods.length : prods.filter((p) => p.categoria === cat).length;
+    badge.textContent = total;
+  });
 }
 
 function openDrawer() {
@@ -28,16 +49,21 @@ function closeDrawer() {
 
 function renderCatalogo() {
   const prods = getCatalogo();
-  const list = filtrarCatalogo(prods, categoriaActiva, searchInput.value, ordenActivo);
+  actualizarContadoresCategorias(prods);
+
+  const filtrados = filtrarCatalogo(prods, categoriaActiva, searchInput.value, ordenActivo);
+  const list = aplicarRangoPrecio(filtrados, rangoPrecioActivo);
   if (countEl) countEl.textContent = `${list.length} producto${list.length === 1 ? "" : "s"}`;
 
+  gridEl.classList.toggle("list-mode", vistaCatalogo === "list");
+
   if (list.length === 0) {
-    gridEl.innerHTML = '<p class="brand-meta">No se encontraron componentes con ese criterio.</p>';
+    gridEl.innerHTML = '<div class="page-card"><p class="brand-meta">No se encontraron componentes con ese criterio. Prueba limpiar los filtros.</p></div>';
     return;
   }
 
-  gridEl.innerHTML = list.map((p) => `
-    <article class="product-card">
+  gridEl.innerHTML = list.map((p, idx) => `
+    <article class="product-card" style="--i:${idx};">
       <div class="product-img-wrap">
         <img src="${p.imagen}" alt="${p.nombre}" loading="lazy">
         <span class="cat-chip">${p.categoria}</span>
@@ -143,6 +169,38 @@ document.querySelectorAll(".filter-btn").forEach((btn) => {
 
 searchInput.addEventListener("input", renderCatalogo);
 sortSelect.addEventListener("change", () => { ordenActivo = sortSelect.value; renderCatalogo(); });
+if (priceRangeSelect) {
+  priceRangeSelect.addEventListener("change", () => { rangoPrecioActivo = priceRangeSelect.value; renderCatalogo(); });
+}
+if (resetFiltersBtn) {
+  resetFiltersBtn.addEventListener("click", () => {
+    categoriaActiva = "Todos";
+    ordenActivo = "default";
+    rangoPrecioActivo = "all";
+    searchInput.value = "";
+    sortSelect.value = "default";
+    if (priceRangeSelect) priceRangeSelect.value = "all";
+    document.querySelectorAll(".filter-btn").forEach((b) => {
+      b.classList.toggle("active", b.dataset.cat === "Todos");
+    });
+    renderCatalogo();
+  });
+}
+if (viewGridBtn && viewListBtn) {
+  viewGridBtn.addEventListener("click", () => {
+    vistaCatalogo = "grid";
+    viewGridBtn.classList.add("active");
+    viewListBtn.classList.remove("active");
+    renderCatalogo();
+  });
+  viewListBtn.addEventListener("click", () => {
+    vistaCatalogo = "list";
+    viewListBtn.classList.add("active");
+    viewGridBtn.classList.remove("active");
+    renderCatalogo();
+  });
+}
+
 openDrawerBtn.addEventListener("click", openDrawer);
 closeDrawerBtn.addEventListener("click", closeDrawer);
 backdrop.addEventListener("click", closeDrawer);
